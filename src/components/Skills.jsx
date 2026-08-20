@@ -39,7 +39,7 @@ export default function Skills() {
         </div>
 
         {/* Filter Buttons */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
+        {/* <div className="flex flex-wrap justify-center gap-2 mb-12">
           {tags.map((tag) => (
             <button
               key={tag}
@@ -53,7 +53,7 @@ export default function Skills() {
               {tag}
             </button>
           ))}
-        </div>
+        </div> */}
 
         {/* Top 5 Core Competencies Highlight Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">

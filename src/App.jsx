@@ -25,9 +25,9 @@ export default function App() {
         <Skills />
         <ArchitectureVisualizer />
         <Projects />
-        <RagPlayground />
+        {/* <RagPlayground /> */}
         <Experience />
-        <Contact />
+        {/* <Contact /> */}
       </main>
 
       {/* Footer */}

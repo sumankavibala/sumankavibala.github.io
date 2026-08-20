@@ -54,13 +54,13 @@ export default function Navbar() {
 
         {/* Action Button */}
         <div className="hidden md:flex items-center gap-3">
-          <a
+          {/* <a
             href={`mailto:${personalInfo.email}`}
             className="flex items-center gap-2 text-xs font-semibold px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-violet-600 text-white shadow-lg shadow-cyan-500/25 hover:shadow-cyan-500/40 hover:scale-105 transition-all duration-300"
           >
             <Mail className="w-3.5 h-3.5" />
             Hire Me
-          </a>
+          </a> */}
         </div>
 
         {/* Mobile Menu Button */}

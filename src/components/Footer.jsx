@@ -18,7 +18,7 @@ export default function Footer() {
         </div>
 
         <div className="text-slate-500 flex items-center gap-1">
-          <span>Crafted with React, Node & Tailwind</span>
+          <span>Crafted with React</span>
           <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
         </div>
 
