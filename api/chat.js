@@ -35,6 +35,7 @@ export default async function handler(req, res) {
 
     // Active NVIDIA NIM model IDs catalog (user requested priority list)
     const activeModels = [
+      "nvidia/nemotron-3.5-lightning-30b-a3b",
       "nvidia/nemotron-3-super-120b-a12b",
       "nvidia/nemotron-3-ultra-550b-a55b",
       "openai/gpt-oss-120b",
