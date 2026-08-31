@@ -33,12 +33,13 @@ export default async function handler(req, res) {
       });
     }
 
-    // Active NVIDIA NIM models list (fallback chain)
+    // Active NVIDIA NIM model IDs catalog
     const activeModels = [
+      "nvidia/llama-3.1-nemotron-70b-instruct",
+      "meta/llama-3.1-405b-instruct",
+      "meta/llama-3.1-70b-instruct",
       "meta/llama-3.1-8b-instruct",
-      "meta/llama3-70b-instruct",
-      "deepseek-ai/deepseek-r1",
-      "nvidia/llama-3.1-nemotron-70b-instruct"
+      "deepseek-ai/deepseek-r1"
     ];
 
     let nvidiaResponse = null;
