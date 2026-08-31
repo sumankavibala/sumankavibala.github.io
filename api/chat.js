@@ -33,8 +33,12 @@ export default async function handler(req, res) {
       });
     }
 
-    // Active NVIDIA NIM model IDs catalog
+    // Active NVIDIA NIM model IDs catalog (user requested priority list)
     const activeModels = [
+      "nvidia/nemotron-3-super-120b-a12b",
+      "nvidia/nemotron-3-ultra-550b-a55b",
+      "openai/gpt-oss-120b",
+      "openai/gpt-oss-20b",
       "nvidia/llama-3.1-nemotron-70b-instruct",
       "meta/llama-3.1-8b-instruct",
       "meta/llama-3.1-70b-instruct",
