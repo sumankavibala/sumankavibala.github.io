@@ -36,50 +36,56 @@ export default async function handler(req, res) {
     // Active NVIDIA NIM model IDs catalog
     const activeModels = [
       "nvidia/llama-3.1-nemotron-70b-instruct",
-      "meta/llama-3.1-405b-instruct",
-      "meta/llama-3.1-70b-instruct",
       "meta/llama-3.1-8b-instruct",
+      "meta/llama-3.1-70b-instruct",
       "deepseek-ai/deepseek-r1"
     ];
 
     let nvidiaResponse = null;
     let selectedModel = activeModels[0];
+    let lastErrorDetail = "";
 
     // Attempt calling active models until successful
     for (const modelId of activeModels) {
       selectedModel = modelId;
-      nvidiaResponse = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Authorization": `Bearer ${nvidiaApiKey}`,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          model: modelId,
-          messages: [
-            {
-              role: "system",
-              content: `You are Suman K B's official AI Portfolio Assistant. Use the retrieved resume context below to answer the user's question accurately, concisely, and professionally. If the user question is outside the context, answer politely based on Suman's general background as a Full Stack & Cloud Developer.\n\nRetrieved Resume Context:\n${context || "No explicit context retrieved."}`
-            },
-            {
-              role: "user",
-              content: prompt
-            }
-          ],
-          temperature: 0.2,
-          top_p: 0.7,
-          max_tokens: 1024
-        })
-      });
+      try {
+        nvidiaResponse = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+          method: "POST",
+          headers: {
+            "Authorization": `Bearer ${nvidiaApiKey.trim()}`,
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            model: modelId,
+            messages: [
+              {
+                role: "system",
+                content: `You are Suman K B's official AI Portfolio Assistant. Use the retrieved resume context below to answer the user's question accurately, concisely, and professionally. If the user question is outside the context, answer politely based on Suman's general background as a Full Stack & Cloud Developer.\n\nRetrieved Resume Context:\n${context || "No explicit context retrieved."}`
+              },
+              {
+                role: "user",
+                content: prompt
+              }
+            ],
+            temperature: 0.2,
+            top_p: 0.7,
+            max_tokens: 1024
+          })
+        });
 
-      if (nvidiaResponse.ok) break;
+        if (nvidiaResponse.ok) break;
+
+        const errTxt = await nvidiaResponse.text();
+        lastErrorDetail = `[Model ${modelId} (${nvidiaResponse.status})]: ${errTxt}`;
+      } catch (err) {
+        lastErrorDetail = err.message;
+      }
     }
 
-    if (!nvidiaResponse.ok) {
-      const errorText = await nvidiaResponse.text();
-      return res.status(nvidiaResponse.status).json({
-        error: `NVIDIA API Error: ${nvidiaResponse.statusText}`,
-        details: errorText
+    if (!nvidiaResponse || !nvidiaResponse.ok) {
+      return res.status(nvidiaResponse ? nvidiaResponse.status : 500).json({
+        error: `NVIDIA API Error: ${nvidiaResponse ? nvidiaResponse.statusText : 'Failed'}`,
+        details: lastErrorDetail || "404 page not found - check if NVIDIA API Key starts with nvapi- and has access to public endpoints on build.nvidia.com"
       });
     }
 
