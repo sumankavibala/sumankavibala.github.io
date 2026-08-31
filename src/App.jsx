@@ -24,8 +24,8 @@ export default function App() {
         <Hero />
         <Skills />
         <ArchitectureVisualizer />
+        <RagPlayground />
         <Projects />
-        {/* <RagPlayground /> */}
         <Experience />
         {/* <Contact /> */}
       </main>
