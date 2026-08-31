@@ -64,15 +64,15 @@ export default async function handler(req, res) {
             messages: [
               {
                 role: "system",
-                content: `You are Suman K B's official AI Portfolio Assistant. Use the retrieved context below to answer accurately, concisely, and professionally.\n\nRetrieved Resume Context:\n${context || "No context."}`
+                content: `You are Suman K B's friendly, professional AI Portfolio Chatbot. Answer the user's question directly in a clean, natural conversational tone (1-2 short paragraphs). Use clean formatting or bullet points when listing skills. Do NOT output raw unformatted markdown tables unless explicitly asked. Always complete your thoughts fully.\n\nRetrieved Resume Context:\n${context || "No context."}`
               },
               {
                 role: "user",
                 content: prompt
               }
             ],
-            temperature: 0.2,
-            max_tokens: 350
+            temperature: 0.3,
+            max_tokens: 600
           })
         });
 
