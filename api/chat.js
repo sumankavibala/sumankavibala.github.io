@@ -33,26 +33,24 @@ export default async function handler(req, res) {
       });
     }
 
-    // Active NVIDIA NIM model IDs catalog (user requested priority list)
+    // Ultra-Fast Low-Latency NVIDIA NIM Models List (Ordered by speed)
     const activeModels = [
+      "meta/llama-3.1-8b-instruct",            // Ultra-fast (~300ms)
+      "nvidia/llama-3.1-nemotron-70b-instruct", // Fast 70B
       "nvidia/nemotron-3.5-lightning-30b-a3b",
-      "nvidia/nemotron-3-super-120b-a12b",
-      "nvidia/nemotron-3-ultra-550b-a55b",
-      "openai/gpt-oss-120b",
-      "openai/gpt-oss-20b",
-      "nvidia/llama-3.1-nemotron-70b-instruct",
-      "meta/llama-3.1-8b-instruct",
-      "meta/llama-3.1-70b-instruct",
-      "deepseek-ai/deepseek-r1"
+      "meta/llama-3.1-70b-instruct"
     ];
 
     let nvidiaResponse = null;
     let selectedModel = activeModels[0];
     let lastErrorDetail = "";
 
-    // Attempt calling active models until successful
+    // Attempt calling models with strict 4s fast timeout per attempt
     for (const modelId of activeModels) {
       selectedModel = modelId;
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 4000);
+
       try {
         nvidiaResponse = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
           method: "POST",
@@ -60,12 +58,13 @@ export default async function handler(req, res) {
             "Authorization": `Bearer ${nvidiaApiKey.trim()}`,
             "Content-Type": "application/json"
           },
+          signal: controller.signal,
           body: JSON.stringify({
             model: modelId,
             messages: [
               {
                 role: "system",
-                content: `You are Suman K B's official AI Portfolio Assistant. Use the retrieved resume context below to answer the user's question accurately, concisely, and professionally. If the user question is outside the context, answer politely based on Suman's general background as a Full Stack & Cloud Developer.\n\nRetrieved Resume Context:\n${context || "No explicit context retrieved."}`
+                content: `You are Suman K B's official AI Portfolio Assistant. Use the retrieved context to answer accurately, concisely, and professionally.\n\nContext:\n${context || "No context."}`
               },
               {
                 role: "user",
@@ -74,16 +73,18 @@ export default async function handler(req, res) {
             ],
             temperature: 0.2,
             top_p: 0.7,
-            max_tokens: 1024
+            max_tokens: 300
           })
         });
 
+        clearTimeout(timeoutId);
         if (nvidiaResponse.ok) break;
 
         const errTxt = await nvidiaResponse.text();
         lastErrorDetail = `[Model ${modelId} (${nvidiaResponse.status})]: ${errTxt}`;
       } catch (err) {
-        lastErrorDetail = err.message;
+        clearTimeout(timeoutId);
+        lastErrorDetail = err.name === 'AbortError' ? `[Model ${modelId}]: Request timed out (4s)` : err.message;
       }
     }
 
