@@ -34,12 +34,11 @@ export default async function handler(req, res) {
       });
     }
 
-    // Verified Active Groq Models List
+    // Verified Active Groq Models Catalog (2026)
     const groqModels = [
-      "llama-3.1-8b-instant",
-      "llama-3.3-70b-versatile",
-      "mixtral-8x7b-32768",
-      "gemma2-9b-it"
+      "openai/gpt-oss-20b",
+      "openai/gpt-oss-120b",
+      "llama-3.1-8b-instant"
     ];
 
     let groqResponse = null;
