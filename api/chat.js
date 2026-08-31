@@ -33,30 +33,46 @@ export default async function handler(req, res) {
       });
     }
 
-    // Call NVIDIA NIM API using Llama-3.3-70B model
-    const nvidiaResponse = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${nvidiaApiKey}`,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        model: "meta/llama-3.3-70b-instruct",
-        messages: [
-          {
-            role: "system",
-            content: `You are Suman K B's official AI Portfolio Assistant. Use the retrieved resume context below to answer the user's question accurately, concisely, and professionally. If the user question is outside the context, answer politely based on Suman's general background as a Full Stack & Cloud Developer.\n\nRetrieved Resume Context:\n${context || "No explicit context retrieved."}`
-          },
-          {
-            role: "user",
-            content: prompt
-          }
-        ],
-        temperature: 0.2,
-        top_p: 0.7,
-        max_tokens: 1024
-      })
-    });
+    // Active NVIDIA NIM models list (fallback chain)
+    const activeModels = [
+      "meta/llama-3.1-8b-instruct",
+      "meta/llama3-70b-instruct",
+      "deepseek-ai/deepseek-r1",
+      "nvidia/llama-3.1-nemotron-70b-instruct"
+    ];
+
+    let nvidiaResponse = null;
+    let selectedModel = activeModels[0];
+
+    // Attempt calling active models until successful
+    for (const modelId of activeModels) {
+      selectedModel = modelId;
+      nvidiaResponse = await fetch("https://integrate.api.nvidia.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "Authorization": `Bearer ${nvidiaApiKey}`,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          model: modelId,
+          messages: [
+            {
+              role: "system",
+              content: `You are Suman K B's official AI Portfolio Assistant. Use the retrieved resume context below to answer the user's question accurately, concisely, and professionally. If the user question is outside the context, answer politely based on Suman's general background as a Full Stack & Cloud Developer.\n\nRetrieved Resume Context:\n${context || "No explicit context retrieved."}`
+            },
+            {
+              role: "user",
+              content: prompt
+            }
+          ],
+          temperature: 0.2,
+          top_p: 0.7,
+          max_tokens: 1024
+        })
+      });
+
+      if (nvidiaResponse.ok) break;
+    }
 
     if (!nvidiaResponse.ok) {
       const errorText = await nvidiaResponse.text();
@@ -71,7 +87,7 @@ export default async function handler(req, res) {
 
     return res.status(200).json({
       answer,
-      modelUsed: "meta/llama-3.3-70b-instruct (NVIDIA NIM)",
+      modelUsed: `${selectedModel} (NVIDIA NIM)`,
       timestamp: new Date().toISOString()
     });
   } catch (err) {
