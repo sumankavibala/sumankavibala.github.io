@@ -34,19 +34,19 @@ export default async function handler(req, res) {
       });
     }
 
-    // Fast Groq LPU Models (llama-3.1-8b-instant runs at ~500-800 tokens/sec with sub-second latency)
+    // Verified Active Groq Models List
     const groqModels = [
       "llama-3.1-8b-instant",
-      "llama3-8b-8192",
+      "llama-3.3-70b-versatile",
       "mixtral-8x7b-32768",
-      "llama-3.3-70b-versatile"
+      "gemma2-9b-it"
     ];
 
     let groqResponse = null;
     let selectedModel = groqModels[0];
     let lastErrorDetail = "";
 
-    // Query Groq LPU API (OpenAI compatible endpoint)
+    // Query Groq LPU API
     for (const modelId of groqModels) {
       selectedModel = modelId;
       const controller = new AbortController();
