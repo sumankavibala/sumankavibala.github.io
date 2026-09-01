@@ -135,7 +135,10 @@ export default function Contact() {
                     Thank you for reaching out! Suman will review your message and reply promptly.
                   </p>
                   <button
-                    onClick={() => setSubmitted(false)}
+                    onClick={() => {
+                      setFormData({ name: '', email: '', message: '' });
+                      setSubmitted(false);
+                    }}
                     className="px-6 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-cyan-400 hover:text-white transition-colors"
                   >
                     Send Another Message
