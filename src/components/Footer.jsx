@@ -17,11 +17,6 @@ export default function Footer() {
           <span>{personalInfo.title}</span>
         </div>
 
-        <div className="text-slate-500 flex items-center gap-1">
-          <span>Crafted with React</span>
-          <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-        </div>
-
         <button
           onClick={scrollToTop}
           className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 hover:text-cyan-400 hover:border-cyan-500/50 transition-colors flex items-center gap-1.5 font-mono text-[11px]"

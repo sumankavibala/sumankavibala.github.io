@@ -27,7 +27,7 @@ export default function App() {
         <RagPlayground />
         <Projects />
         <Experience />
-        {/* <Contact /> */}
+        <Contact />
       </main>
 
       {/* Footer */}

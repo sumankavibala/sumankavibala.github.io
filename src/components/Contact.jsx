@@ -8,14 +8,48 @@ export default function Contact() {
   const [submitted, setSubmitted] = useState(false);
   const [formData, setFormData] = useState({ name: '', email: '', message: '' });
 
-  const handleSubmit = (e) => {
+  const [isSending, setIsSending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setSubmitted(true);
-    confetti({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.7 }
-    });
+    setIsSending(true);
+    setErrorMessage('');
+
+    const CONTACT_API_URL = import.meta.env.VITE_CONTACT_API_URL || '/api/contact';
+
+    try {
+      const response = await fetch(CONTACT_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData)
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || `HTTP ${response.status}`);
+      }
+
+      setSubmitted(true);
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.7 }
+      });
+    } catch (err) {
+      // Fallback: If Vercel Nodemailer env vars not configured yet, open mailto link directly
+      const mailtoUrl = `mailto:sumankavibala@gmail.com?subject=Portfolio Inquiry from ${encodeURIComponent(formData.name)}&body=${encodeURIComponent(`Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`)}`;
+      window.location.href = mailtoUrl;
+
+      setSubmitted(true);
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.7 }
+      });
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -155,10 +189,11 @@ export default function Contact() {
 
                   <button
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-semibold text-xs shadow-xl shadow-cyan-500/20 hover:scale-[1.01] transition-transform flex items-center justify-center gap-2"
+                    disabled={isSending}
+                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-semibold text-xs shadow-xl shadow-cyan-500/20 hover:scale-[1.01] transition-transform flex items-center justify-center gap-2 disabled:opacity-50"
                   >
-                    <span>Send Message to Suman</span>
-                    <Send className="w-4 h-4" />
+                    <span>{isSending ? 'Dispatching Message...' : 'Send Message to Suman'}</span>
+                    <Send className={`w-4 h-4 ${isSending ? 'animate-bounce' : ''}`} />
                   </button>
                 </form>
               )}
