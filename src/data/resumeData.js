@@ -95,27 +95,6 @@ export const projects = [
       security: "JWKS & RSA Public Key",
       cicd: "Docker + GHCR + AI PR Review"
     }
-  },
-  {
-    id: "nuxt-pwa-tracker",
-    title: "Nuxt 3 Express PWA Expense Tracker",
-    location: "Open Source",
-    category: "Full-Stack PWA & BFF",
-    techStack: ["Nuxt 3", "Vue.js", "Express.js", "TypeScript", "PWA", "BFF", "CrewAI"],
-    metrics: [
-      "Installable Progressive Web App",
-      "Full-Stack TypeScript",
-      "BFF Pattern (BFF-React-Nodejs)",
-      "Multi-Agent AI POC (CREW-AI-POC)"
-    ],
-    description: "Full-stack Progressive Web App built with Nuxt 3, Vue.js, Express.js, and TypeScript. Complemented by BFF-React-Nodejs and CREW-AI-POC on GitHub. Repo: https://github.com/sumankavibala/Nuxt-3-Express-Pwa-Expense-Tracker",
-    githubUrl: "https://github.com/sumankavibala/Nuxt-3-Express-Pwa-Expense-Tracker",
-    architecture: {
-      client: "Nuxt 3 / Vue.js PWA",
-      api: "Express.js + TypeScript API",
-      pattern: "BFF & Modular REST",
-      ai: "CrewAI Multi-Agent Workflows"
-    }
   }
 ];
 
